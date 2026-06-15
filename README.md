@@ -81,8 +81,8 @@ A full-stack Job Board application built with the MERN stack and deployed on Mic
 
 ### 1. Clone the repo
 ```bash
-git clone https://github.com/jerriecruiz001-prog/cloud-checkpoint.git
-cd cloud-checkpoint
+git clone https://github.com/hemjaygfx/cloud-basics.git
+cd cloud-basics
 ```
 
 ### 2. Set up environment variables
@@ -94,24 +94,34 @@ PORT=3000
 
 ### 3. Install dependencies
 ```bash
+npm run install-all
+```
+
+Or install each package separately:
+```bash
 npm install --prefix server
 npm install --prefix client
 ```
 
 ### 4. Run in development
-```bash
-# Start Express server (port 3000)
-npm run dev --prefix server
+Open two terminals from the project root:
 
-# Start React dev server (port 3001, proxies API to 3000)
-npm start --prefix client
+```bash
+# Terminal 1 — Express API (port 3000)
+npm run dev-server
+
+# Terminal 2 — React dev server (port 3001, proxies API to 3000)
+npm run dev-client
 ```
+
+Open **http://localhost:3001** in your browser.
+
+> If port 3000 is already in use, set `PORT=3001` in `server/config/.env`, update the `proxy` value in `client/package.json` to match, and start the React app with `PORT=3002 npm start --prefix client`.
 
 ### 5. Build for production
 ```bash
-npm run build --prefix client
-cp -r client/build/. server/public/
-node server/server.js
+npm run build
+npm start
 ```
 
 ## Deployment (Azure)
@@ -132,4 +142,6 @@ Every push to `main` triggers the GitHub Actions workflow which:
 
 ## Author
 
-**Jerrie Cruiz** — [@jerriecruiz001-prog](https://github.com/jerriecruiz001-prog)
+**hemjaygfx** — [@hemjaygfx](https://github.com/hemjaygfx)
+
+Based on the original [cloud-checkpoint](https://github.com/jerriecruiz001-prog/cloud-checkpoint) project by Jerrie Cruiz ([@jerriecruiz001-prog](https://github.com/jerriecruiz001-prog)).
